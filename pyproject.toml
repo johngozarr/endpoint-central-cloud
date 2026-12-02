@@ -1,0 +1,38 @@
+[project]
+name = "endpoint-central-cloud"
+version = "0.1.0"
+description = "Scripts modulares para la API de ManageEngine Endpoint Central Cloud"
+readme = "README.md"
+authors = [
+    { name = "John Gozar", email = "john.gozar.r@gmail.com" }
+]
+requires-python = ">=3.14"
+dependencies = [
+    "python-dotenv>=1.0.1",
+    "requests>=2.32.0",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=9.2.0",
+    "responses>=0.26.3",
+]
+
+[build-system]
+requires = ["hatchling>=1.27"]
+build-backend = "hatchling.build"
+
+# Layout plano (sin src/): uv instala el proyecto en modo editable dentro de .venv,
+# por lo que `from auth.get_token import api_get` funciona desde cualquier script.
+[tool.hatch.build.targets.wheel]
+packages = ["auth", "inventory", "threats"]
+
+[tool.uv]
+package = true
+
+[tool.pytest.ini_options]
+# Paquetes instalados en modo editable; tests en <paquete>/test/. Sin testpaths global ni conftest.py.
+addopts = "-m 'not live'"
+markers = [
+    "live: llama a la API real de Endpoint Central Cloud (requiere ZOHO_CLIENT_ID/SECRET en .env)",
+]

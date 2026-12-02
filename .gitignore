@@ -1,0 +1,25 @@
+# Python-generated files
+__pycache__/
+*.py[oc]
+build/
+dist/
+wheels/
+*.egg-info
+
+# Virtual environments
+.venv
+
+# Test caches
+.pytest_cache/
+
+# OS / IDE (metadatos locales; .idea/workspace.xml puede contener rutas y config personal)
+.DS_Store
+.idea/
+
+# Secrets & OAuth token cache
+.env
+token_cache.json
+token_cache.json.lock
+*.lock
+# uv.lock si debe versionarse (reproducibilidad de dependencias)
+!uv.lock
